@@ -598,6 +598,7 @@ struct snd_soc_pcm_stream {
 	unsigned int channels_max;	/* max channels */
 	unsigned int sig_bits;		/* number of bits of content */
 	ANDROID_VENDOR_DATA(1);
+	const char *aif_name;		/* DAPM AIF widget name (Qualcomm) */
 };
 
 /* SoC audio ops */

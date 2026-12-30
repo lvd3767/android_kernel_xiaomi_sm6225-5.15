@@ -75,9 +75,26 @@
 #define SND_AUDIOCODEC_G723_1                ((__u32) 0x0000000C)
 #define SND_AUDIOCODEC_G729                  ((__u32) 0x0000000D)
 #define SND_AUDIOCODEC_BESPOKE               ((__u32) 0x0000000E)
-#define SND_AUDIOCODEC_ALAC                  ((__u32) 0x0000000F)
-#define SND_AUDIOCODEC_APE                   ((__u32) 0x00000010)
-#define SND_AUDIOCODEC_MAX                   SND_AUDIOCODEC_APE
+/* Qualcomm downstream codec ids (same values as the 4.19 spes kernel) */
+#define SND_AUDIOCODEC_DTS_PASS_THROUGH                 ((__u32) 0x0000000F)
+#define SND_AUDIOCODEC_DTS_LBR                          ((__u32) 0x00000010)
+#define SND_AUDIOCODEC_DTS_TRANSCODE_LOOPBACK           ((__u32) 0x00000011)
+#define SND_AUDIOCODEC_PASS_THROUGH                     ((__u32) 0x00000012)
+#define SND_AUDIOCODEC_MP2                              ((__u32) 0x00000013)
+#define SND_AUDIOCODEC_DTS_LBR_PASS_THROUGH             ((__u32) 0x00000014)
+#define SND_AUDIOCODEC_AC3                              ((__u32) 0x00000015)
+#define SND_AUDIOCODEC_AC3_PASS_THROUGH                 ((__u32) 0x00000016)
+#define SND_AUDIOCODEC_WMA_PRO                          ((__u32) 0x00000017)
+#define SND_AUDIOCODEC_DTS                              ((__u32) 0x00000018)
+#define SND_AUDIOCODEC_EAC3                             ((__u32) 0x00000019)
+#define SND_AUDIOCODEC_ALAC                             ((__u32) 0x00000020)
+#define SND_AUDIOCODEC_APE                              ((__u32) 0x00000021)
+#define SND_AUDIOCODEC_DSD                              ((__u32) 0x00000022)
+#define SND_AUDIOCODEC_APTX                             ((__u32) 0x00000023)
+#define SND_AUDIOCODEC_TRUEHD                           ((__u32) 0x00000024)
+#define SND_AUDIOCODEC_MAT                              ((__u32) 0x00000025)
+#define SND_AUDIOCODEC_THD                              ((__u32) 0x00000026)
+#define SND_AUDIOCODEC_MAX                      SND_AUDIOCODEC_THD
 
 /*
  * Profile and modes are listed with bit masks. This allows for a
@@ -447,5 +464,17 @@ struct snd_codec {
 	union snd_codec_options options;
 	__u32 reserved[3];
 } __attribute__((packed, aligned(4)));
+
+/* Timestamp mode and perf mode flags (Qualcomm) */
+#define COMPRESSED_TIMESTAMP_FLAG 0x0001
+#define COMPRESSED_PERF_MODE_FLAG 0x0002
+
+/* Per-buffer metadata used in timestamp mode (Qualcomm) */
+struct snd_codec_metadata {
+	__u32 length;
+	__u32 offset;
+	__u64 timestamp;
+	__u32 reserved[4];
+};
 
 #endif
