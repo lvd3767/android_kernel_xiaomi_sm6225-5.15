@@ -485,6 +485,7 @@ struct snd_pcm_substream {
 #endif /* CONFIG_SND_VERBOSE_PROCFS */
 	/* misc flags */
 	unsigned int hw_opened: 1;
+	unsigned int hw_no_buffer: 1; /* hostless stream */
 	unsigned int managed_buffer_alloc:1;
 	ANDROID_VENDOR_DATA(1);
 	ANDROID_KABI_RESERVE(1);
