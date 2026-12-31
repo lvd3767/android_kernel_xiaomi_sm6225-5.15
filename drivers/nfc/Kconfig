@@ -70,4 +70,10 @@ source "drivers/nfc/st-nci/Kconfig"
 source "drivers/nfc/nxp-nci/Kconfig"
 source "drivers/nfc/s3fwrn5/Kconfig"
 source "drivers/nfc/st95hf/Kconfig"
+config NFC_ST21NFC
+	tristate "STMicroelectronics ST21NFC NCI controller (misc device)"
+	depends on I2C
+	help
+	  Exposes /dev/st21nfc to the Android ST NFC HAL.
+
 endmenu
