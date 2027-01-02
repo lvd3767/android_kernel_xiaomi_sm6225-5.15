@@ -96,7 +96,7 @@ static int qpnp_vibrator_play_on(struct vib_pwm_chip *chip)
 		pstate.period = 50000;
 		pstate.duty_cycle = 42500;
 	}
-	printk("vib--play on-chip->effect_idx=%d pstate.period=%d pstate.duty_cycle=%d\n", chip->effect_idx, pstate.period, pstate.duty_cycle);
+	pr_debug("vib--play on-chip->effect_idx=%d pstate.period=%d pstate.duty_cycle=%d\n", chip->effect_idx, pstate.period, pstate.duty_cycle);
 
 	if (gpio_is_valid(chip->en_gpio)) {
 		err = gpio_direction_output(chip->en_gpio, 1);
@@ -118,7 +118,7 @@ static int qpnp_vibrator_play_off(struct vib_pwm_chip *chip)
 	struct pwm_state pstate;
 	int err;
 
-	printk("vib---qpnp_vibrator_play_off\n");
+	pr_debug("vib---qpnp_vibrator_play_off\n");
 
 	if (chip->pwm_dev == NULL) {
 		printk("vib---exit---qpnp_vibrator_play_on\n");

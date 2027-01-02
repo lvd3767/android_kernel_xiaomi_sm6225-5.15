@@ -183,7 +183,7 @@ static ssize_t usb_real_type_show(struct class *c,
 	} else {
 		val = chg->real_type;
 	}
-	pr_info("real_type=%d\n",val);
+	pr_debug("real_type=%d\n",val);
 
 	return scnprintf(buf, PAGE_SIZE, "%s\n", get_usb_type_name(val));
 }
@@ -203,7 +203,7 @@ static ssize_t real_type_show(struct class *c,
 	} else {
 		val = chg->real_type;
 	}
-	pr_info("real_type=%d\n",val);
+	pr_debug("real_type=%d\n",val);
 
 	return scnprintf(buf, PAGE_SIZE, "%s", get_usb_type_name(val));
 }
@@ -1317,7 +1317,7 @@ static int nopmi_batt_get_prop_internal(struct power_supply *psy,
 			}
 			pval->intval = rc;
 		}
-		pr_info("rc = %d uisoc = %d \n", rc, pval->intval);
+		pr_debug("rc = %d uisoc = %d \n", rc, pval->intval);
 		break;
 	case POWER_SUPPLY_PROP_CURRENT_NOW:
 	case POWER_SUPPLY_PROP_TEMP:
@@ -1523,7 +1523,7 @@ static int nopmi_usb_get_prop_internal(struct power_supply *psy,
 	struct nopmi_chg *nopmi_chg = power_supply_get_drvdata(psy);
 	val->intval = 0;
 
-	pr_info("Entering usb_get_prop_internal\n");
+	pr_debug("Entering usb_get_prop_internal\n");
 	switch (psp) {
 		case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
 			break;
@@ -2494,7 +2494,7 @@ static int nopmi_chg_iio_read_raw(struct iio_dev *indio_dev,
 			chip->apdo_curr = 0;
 			chip->apdo_volt = 0;
   		}
-  		pr_info("real_type=%d\n", *val1);
+  		pr_debug("real_type=%d\n", *val1);
 		break;
 	case PSY_IIO_TYPEC_MODE:
 		*val1 = chip->typec_mode;

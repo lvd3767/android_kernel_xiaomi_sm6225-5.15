@@ -839,7 +839,7 @@ int sm5602_get_iio_channel(struct sm_fg_chip *sm,
 	}
 
 	rc = iio_read_channel_processed(iio_chan_list, val);
-	fg_dbg(PR_OEM,"rc = %d, val = %d.\n",rc ,val);
+	pr_debug("rc = %d, val = %d.\n",rc ,val);
 
 	return rc < 0 ? rc : 0;
 }
@@ -2413,7 +2413,7 @@ static int fg_get_property(struct power_supply *psy, enum power_supply_property 
 			val->intval = 0;
 
 		sm->u_soc = val->intval;
-		fg_dbg(PR_OEM,"batt_soc: %d, intval: %d, shutdown_delay_enable: %d\n",
+		pr_debug("batt_soc: %d, intval: %d, shutdown_delay_enable: %d\n",
 			sm->batt_soc, val->intval, sm->shutdown_delay_enable);
 		mutex_unlock(&sm->data_lock);
 		if (sm->shutdown_delay_enable) {

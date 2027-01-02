@@ -181,7 +181,7 @@ int nopmi_get_quick_charge_type(struct power_supply *usb_psy)
 	} else {
 		chg_type = g_nopmi_chg->real_type;
 	}
-	pr_info("real_type=%d\n",chg_type);
+	pr_debug("real_type=%d\n",chg_type);
 
 	if(!batt_psy)
 	{

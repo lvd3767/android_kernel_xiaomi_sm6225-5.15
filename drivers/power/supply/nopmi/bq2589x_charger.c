@@ -637,7 +637,7 @@ static u8 bq2589x_get_charging_status(struct bq2589x *bq)
 		bq_dbg(PR_OEM, "precharging\n");
 		return POWER_SUPPLY_STATUS_CHARGING;
 	} else if (val == BQ2589X_CHRG_STAT_FASTCHG){
-		bq_dbg(PR_OEM, "fast charging\n");
+		pr_debug("fast charging\n");
 		return POWER_SUPPLY_STATUS_CHARGING;
 	} else if (val == BQ2589X_CHRG_STAT_CHGDONE){
 		bq_dbg(PR_OEM, "charge done!\n");
@@ -1090,7 +1090,7 @@ int main_get_charge_type(void)
 EXPORT_SYMBOL_GPL(main_get_charge_type);
 
 #if 1
-static void bq2589x_dump_regs(struct bq2589x *bq)
+static void __maybe_unused bq2589x_dump_regs(struct bq2589x *bq)
 {
 	int addr, ret;
 	u8 val;
@@ -1981,7 +1981,6 @@ but ovp is very speed ,so this code not working */
                 }
         }
 #endif
-	bq2589x_dump_regs(bq);
 	bq2589x_reset_watchdog_timer(bq);
 	bq->rsoc = bq2589x_read_batt_rsoc(bq);
 	bq->vbus_volt = bq2589x_adc_read_vbus_volt(bq);
@@ -2331,7 +2330,7 @@ static void bq2589x_charger_irq_workfunc(struct work_struct *work)
 	} else if (charge_status == BQ2589X_CHRG_STAT_PRECHG){
 		bq_dbg(PR_OEM, "precharging\n");
 	} else if (charge_status == BQ2589X_CHRG_STAT_FASTCHG){
-		bq_dbg(PR_OEM, "fast charging\n");
+		pr_debug("fast charging\n");
 	} else if (charge_status == BQ2589X_CHRG_STAT_CHGDONE){
 		bq_dbg(PR_OEM, "charge done!\n");
 		if (!IS_ERR_OR_NULL(bq->wall_psy)) {

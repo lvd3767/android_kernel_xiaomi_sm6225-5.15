@@ -454,7 +454,7 @@ static int sc8551_check_charge_enabled(struct sc8551 *sc, bool *enabled)
 	u8 val;
 
 	ret = sc8551_read_byte(sc, SC8551_REG_0C, &val);
-	sc_info(">>>reg [0x0c] = 0x%02x\n", val);
+	pr_debug(">>>reg [0x0c] = 0x%02x\n", val);
 	if (!ret)
 		*enabled = !!(val & SC8551_CHG_EN_MASK);
 	return ret;
