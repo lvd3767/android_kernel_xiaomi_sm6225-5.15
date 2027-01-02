@@ -550,9 +550,7 @@ static irqreturn_t tcs_tx_done(int irq, void *p)
 		trace_rpmh_tx_done(drv, i, req);
 		ipc_log_string(drv->ipc_log_ctx, "IRQ response: m=%d", i);
 
-		/*
-		 * If wake tcs was re-purposed for sending active
-		 * votes, clear AMC trigger & enable modes and
+		/* Clear AMC trigger & enable modes and
 		 * disable interrupt for this TCS
 		 */
 		if (!drv->ch[ch].tcs[ACTIVE_TCS].num_tcs)
@@ -659,7 +657,7 @@ static int check_for_req_inflight(struct rsc_drv *drv, struct tcs_group *tcs,
 		for_each_set_bit(j, &curr_enabled, tcs->ncpt) {
 			addr = read_tcs_cmd(drv, drv->regs[RSC_DRV_CMD_ADDR], i, j);
 			for (k = 0; k < msg->num_cmds; k++) {
-				if (addr == msg->cmds[k].addr)
+				if (cmd_db_match_resource_addr(msg->cmds[k].addr, addr))
 					return -EBUSY;
 			}
 		}
